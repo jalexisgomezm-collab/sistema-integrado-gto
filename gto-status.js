@@ -87,7 +87,7 @@
       if(!loading&&!error&&!activity.length)list.append(el('p','','No hay OT recientes disponibles para tu usuario.'));
       if(activity.length)list.append(el('p','','Hasta 50 OT de los últimos 30 días. La lectura se guarda con tu usuario.'));
       shownActivity.forEach(x=>{const row=el('article','gto-status-item'+(!x.leida?' unread':''));row.append(el('strong','',x.titulo),el('p','',new Date(x.created_at).toLocaleString('es-PE',{timeZone:'America/Lima'})));
-        const a=el('a','','Abrir OT');a.href='https://maestro-gestion-operaciones.vercel.app/#/servicio/'+encodeURIComponent(x.id);row.append(a);
+        const a=el('a','','Abrir OT');a.href='https://gto-operaciones.vercel.app/#/servicio/'+encodeURIComponent(x.id);row.append(a);
         if(!x.leida){const b=el('button','','Marcar como leída');b.type='button';b.onclick=async()=>{b.disabled=true;try{await options.source.read(x.id);if(disposed)return;x.leida=true;status.textContent='Lectura guardada.';redraw();}catch{status.textContent='No se pudo guardar la lectura. Reintenta.';b.disabled=false;}};row.append(b);}else row.append(el('small','gto-status-success','Leída'));list.append(row);
       });
     }
@@ -116,7 +116,7 @@ function mountToolbar(host, options={}) {
  const previous=mounts.get(host); if(previous)return previous;
  const shell=el('div','gto-shared-toolbar');
  shell.dataset.gtoModule=options.module||'GTO';
- const brand=el('a','gto-toolbar-brand');brand.href=options.home||'https://sistema-integrado-gto.vercel.app';
+ const brand=el('a','gto-toolbar-brand');brand.href=options.home||'https://gto-sistemas.vercel.app';
  const logo=el('img');logo.src=BASE+'assets/logo-gto.png';logo.alt='GTO';
  const name=el('span','','Sistema Integrado GTO');name.append(el('b','',options.module||'GTO'));brand.append(logo,name);
  const CLIMA={lat:-16.41,lon:-71.54,lugar:'Arequipa'};
@@ -207,7 +207,7 @@ async function tipoCambio(){
    exchange.replaceWith(shortcut);
  }
  const support=wrap.querySelector('[data-abrir=pSoporte]');
- support.onclick=()=>{location.href='https://sistema-integrado-gto.vercel.app/#soporte';};
+ support.onclick=()=>{location.href='https://gto-sistemas.vercel.app/#soporte';};
  const full=wrap.querySelector('[data-full]');
  full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}};
 
@@ -279,7 +279,7 @@ async function tipoCambio(){
  support.hidden=true;full.hidden=true;
  addAction(toolPanel,'Soporte de sistemas',()=>support.click());
  addAction(toolPanel,'Pantalla completa',()=>{toolsMenu.open=false;full.click();});
- const portal=el('a','gto-toolbar-action','Menú GTO');portal.href='https://sistema-integrado-gto.vercel.app';if(moduleName==='Maestro de Gestión'){portal.classList.add('gto-portal-access');quick.append(portal);quick.hidden=false;}else toolPanel.append(portal);
+ const portal=el('a','gto-toolbar-action','Menú GTO');portal.href='https://gto-sistemas.vercel.app';if(moduleName==='Maestro de Gestión'){portal.classList.add('gto-portal-access');quick.append(portal);quick.hidden=false;}else toolPanel.append(portal);
  if(logout)mirror(toolPanel,'Salir',logout,!!originalHeader?.contains(logout));
  actionsBar.append(toolsMenu);
  for(const panel of [indicators,toolsMenu]){
