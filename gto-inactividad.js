@@ -1,6 +1,6 @@
 /* Cierre de sesión por inactividad — Sistema Integrado GTO (19/11/2026, pedido por Alexis).
-   Si nadie mueve el mouse, escribe, hace clic o desplaza la pantalla durante 5 minutos, la sesión se cierra.
-   Al minuto 4 aparece un aviso con un botón para seguir trabajando. La actividad en cualquier pestaña del
+   Si nadie mueve el mouse, escribe, hace clic o desplaza la pantalla durante 10 minutos, la sesión se cierra.
+   Al minuto 9 aparece un aviso con un botón para seguir trabajando. La actividad en cualquier pestaña del
    mismo sistema mantiene viva la sesión en las demás. No lee ni envía datos: solo usa el botón "Salir" del
    propio sistema y, si no lo encuentra, borra la sesión guardada en este navegador. */
 (function () {
@@ -8,7 +8,7 @@
   if (window.__gtoInactividad) return;
   window.__gtoInactividad = true;
 
-  var LIMITE = 5 * 60 * 1000;   // 5 minutos sin actividad
+  var LIMITE = 10 * 60 * 1000;  // 10 minutos sin actividad (01/12/2026, antes 5)
   var AVISO = 60 * 1000;        // aviso 1 minuto antes
   var CLAVE = 'gto_ultima_actividad';
   var BANDERA = 'gto_cierre_inactividad';
@@ -68,7 +68,7 @@
     var d = document.createElement('div');
     d.className = 'gto-inact';
     d.setAttribute('role', 'status');
-    d.innerHTML = '<b>Sesión cerrada</b>Se cerró por 5 minutos sin actividad. Vuelve a ingresar para continuar.';
+    d.innerHTML = '<b>Sesión cerrada</b>Se cerró por 10 minutos sin actividad. Vuelve a ingresar para continuar.';
     document.body.appendChild(d);
     setTimeout(function () { d.remove(); }, 9000);
   }
