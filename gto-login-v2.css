@@ -17,7 +17,8 @@ body:has(.gto-login) #app { max-width:none; margin:0; padding:0; }
 .gto .gto-sector--ferrea::before { background-position:center bottom; }
 .gto .gto-sector span { position:absolute; left:24px; bottom:18px; display:block; background:#077A3A; color:white; padding:8px 26px 8px 22px; font:900 clamp(14px,1.3vw,21px)/1.2 var(--gto-font-sans); border-left:5px solid #8CD34A; clip-path:polygon(7% 0,100% 0,93% 100%,0 100%); }
 .gto .gto-login > .form { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:24px; min-width:0; padding:48px 36px; position:relative; background:radial-gradient(ellipse at 10% 5%,#E8F5EC88,transparent 55%),#F6F7F7; }
-.gto .gto-login > .form::before { content:''; pointer-events:none; position:absolute; right:24px; bottom:28px; width:130px; height:50px; opacity:.35; border-top:1px solid #0A8A43; border-bottom:1px solid #0A8A43; transform:skew(-40deg); }
+/* 01/12/2026: se quitaron las rayas decorativas de la esquina inferior derecha del login. */
+.gto .gto-login > .form::before { content:none; display:none; }
 .gto .gto-login > .form::after { content:'GTO PERÚ · Minería, industria y ferrovías'; text-align:center; font:600 13px/20px var(--gto-font-sans); color:#636E68; max-width:100%; }
 .gto .gto-login .caja { display:grid; gap:20px; width:min(100%,470px); margin:0; padding:36px; background:#fff; border:1px solid #E1E8E4; border-radius:16px; box-shadow:0 12px 40px #173E2810,0 3px 8px #173E2808; min-width:0; position:relative; z-index:1; }
 .gto .gto-login .marca { display:flex; align-items:center; gap:16px; margin:0 0 8px; min-width:0; }
@@ -59,3 +60,6 @@ body:has(.gto-login) #app { max-width:none; margin:0; padding:0; }
  .gto .gto-login .marca { gap:12px; }
 }
 @media (prefers-reduced-motion:reduce) { .gto .gto-login * { transition:none; } }
+
+/* 01/12/2026: restos del diseño anterior de GTO Finanzas (rayas diagonales y anillo verde detrás de las fotos). */
+.auth-brand-panel::before, .auth-brand-panel::after { content:none !important; display:none !important; }
