@@ -86,3 +86,6 @@ header.top.gto-integrated-header:has([data-gto-module="RR. HH. y Personal"]) > .
 .gto-inbox-filters label{display:grid;gap:4px;flex:1 1 100px;color:#364b40;font-weight:800}
 .gto-inbox-filters :is(input,select){box-sizing:border-box;width:100%;min-width:0;padding:8px;border:1px solid #bdd2c4;border-radius:7px;background:white;color:#192920;font:inherit}
 .gto-status-item{background:#f7faf8;padding:12px;margin:5px 0;border-radius:6px}
+
+/* 01/12/2026: mensaje vacío de listas de fechas (p. ej. "Documentos por vencer" en RR.HH.) a todo el ancho. */
+ul.hitos > li.muted{display:block!important}

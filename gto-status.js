@@ -35,7 +35,7 @@
   }
   function mount(host, options={}) {
     if(mounts.has(host))return mounts.get(host);
-    const css=BASE+'gto-status.css?v=20261201';
+    const css=BASE+'gto-status.css?v=20261201b';
     if(!Array.from(document.querySelectorAll('link[rel=stylesheet]')).some(l=>l.href===css)){const l=el('link');l.rel='stylesheet';l.href=css;document.head.append(l);}
     const root=el('div','gto-status'+(options.bellOnly?' gto-status-bell-only':''));
     root.setAttribute('aria-label','Hora de Perú y notificaciones');
